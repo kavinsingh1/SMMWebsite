@@ -185,6 +185,7 @@ function language(lang) {
       }),
   );
   choose(selected);
+  document.dispatchEvent(new Event("languagechange"));
   showStep(step);
 }
 let preferred = navigator.language.split("-")[0];
@@ -237,18 +238,6 @@ document.addEventListener("keydown", (e) => {
 $("#chart").innerHTML =
   '<svg viewBox="0 0 160 160"><path d="M1 1H159V159H1ZM1 1L159 159M1 159L159 1M80 1L159 80L80 159L1 80Z"/><text x="80" y="44">लग्न</text><text x="40" y="84">गु</text><text x="120" y="84">चं</text><text x="80" y="124">शु</text></svg>';
 if (!reduce.matches) {
-  const art = $(".art");
-  art.onpointermove = (e) => {
-    if (e.pointerType === "mouse")
-      art.style.setProperty(
-        "--shift",
-        ((e.clientX - art.getBoundingClientRect().left) / art.offsetWidth -
-          0.5) *
-          19 +
-          "px",
-      );
-  };
-  art.onpointerleave = () => art.style.removeProperty("--shift");
   const observer = new IntersectionObserver((entries) =>
     entries.forEach(({ target, isIntersecting }) => {
       if (!isIntersecting) return;

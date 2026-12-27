@@ -11,6 +11,8 @@
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="style.css" />
     <script defer src="language.js"></script>
+    <script defer src="play.js"></script>
+    <link rel="stylesheet" href="play.css" />
   </head>
   <body>
     <svg style="display: none" aria-hidden="true">
@@ -33,6 +35,9 @@
           ><img src="assets/mark.svg" alt="" />Seek My Match</a
         >
         <nav id="nav">
+          <button class="mobileApp" id="mobileTour" data-hi="ऐप का परिचय">
+            Take the tour
+          </button>
           <a href="#kundli" data-hi="कुंडली मिलान">Kundli matching</a
           ><a href="#steps" data-hi="कैसे काम करता है">How it works</a
           ><a href="#faq" data-hi="सवाल-जवाब">FAQs</a
@@ -64,90 +69,111 @@
         <div class="wrap split">
           <div class="intro">
             <h1>
-              <span data-hi="पहाड़ों से नाता।">Shared roots.</span>
-              <em data-hi="सितारों का साथ।">Aligned stars.</em>
+              <span data-hi="आपके सितारे।">Your stars.</span>
+              <em data-hi="आपकी पसंद।">Your move.</em>
             </h1>
             <p
-              data-hi="उत्तराखंड के गढ़वाली और कुमाऊँनी परिवारों से जुड़ें। कुंडली मिलाएँ और अपनी पसंद से हमसफ़र चुनें, चाहे आप भारत में हों या विदेश में।"
+              data-hi="उत्तराखंड के वैवाहिक रिश्ते। नमूना प्रोफ़ाइल पर स्वाइप करें, कुंडली देखें और बातचीत आज़माएँ।"
             >
-              Meet Garhwali and Kumaoni people with roots in Uttarakhand.
-              Explore Kundli compatibility and find a partner for marriage,
-              wherever you call home.
+              Find a partner who shares your Uttarakhand roots. Swipe a sample
+              profile and explore your Kundli match.
             </p>
-            <div class="actions">
-              <a class="cta" href="#kundli"
-                ><span data-hi="कुंडली मिलान देखें">Explore a match</span
-                ><svg><use href="#arrow" /></svg
-              ></a>
-              <button class="tour">
-                <svg viewBox="0 0 32 32">
-                  <circle cx="16" cy="16" r="14" />
+            <div class="priorities">
+              <strong data-hi="आपके लिए क्या ज़रूरी है?"
+                >What matters most to you?</strong
+              >
+              <div id="choices">
+                <button data-hi="परिवार के पास" aria-pressed="false">
+                  Family nearby
+                </button>
+                <button data-hi="शहर बदल सकते हैं" aria-pressed="false">
+                  Can relocate
+                </button>
+                <button data-hi="जल्द शादी" aria-pressed="false">
+                  Marry soon
+                </button>
+              </div>
+            </div>
+            <button class="tour">
+              <svg viewBox="0 0 32 32">
+                <circle cx="16" cy="16" r="14" />
+                <path
+                  d="M13 10l9 6-9 6Z"
+                  fill="currentColor"
+                  stroke="none"
+                /></svg
+              ><span data-hi="ऐप कैसे काम करता है">How it works</span>
+            </button>
+          </div>
+          <div class="art" id="play">
+            <svg
+              id="orbit"
+              viewBox="-300 -300 600 600"
+              aria-hidden="true"
+            ></svg>
+            <div class="deck">
+              <img class="peek left" alt="" draggable="false" /><img
+                class="peek right"
+                alt=""
+                draggable="false"
+              />
+              <article id="card" tabindex="0" aria-describedby="hint">
+                <img
+                  id="photo"
+                  draggable="false"
+                  alt=""
+                  fetchpriority="high"
+                  src="assets/portrait-burgundy-woman.jpg"
+                />
+                <button id="score">
+                  <svg><use href="#star" /></svg><span></span> ›
+                </button>
+                <button
+                  id="info"
+                  aria-label="See profile"
+                  data-label="प्रोफ़ाइल देखें"
+                >
+                  i
+                </button>
+                <div id="stamp"></div>
+                <div class="details" aria-live="polite">
+                  <h2></h2>
+                  <div id="place"></div>
+                  <div id="goal"></div>
+                </div>
+              </article>
+            </div>
+            <div class="controls">
+              <button id="undo" disabled>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7" /></svg
+                ><span data-hi="वापस">Undo</span>
+              </button>
+              <button id="pass">
+                <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg
+                ><span data-hi="आगे">Pass</span>
+              </button>
+              <button id="like">
+                <svg viewBox="0 0 24 24">
                   <path
-                    d="M13 10l9 6-9 6Z"
                     fill="currentColor"
-                    stroke="none"
+                    d="M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z"
                   /></svg
-                ><span data-hi="कैसे काम करता है">How it works</span>
+                ><span data-hi="पसंद">Like</span>
               </button>
             </div>
-          </div>
-          <div class="art">
-            <svg class="sky" viewBox="0 0 600 520" aria-hidden="true">
-              <g stroke="currentColor" fill="none" stroke-width=".9">
-                <circle cx="300" cy="260" r="246" stroke-dasharray="2 6" />
-                <ellipse
-                  cx="300"
-                  cy="260"
-                  rx="334"
-                  ry="165"
-                  transform="rotate(24 300 260)"
-                />
-                <ellipse
-                  cx="300"
-                  cy="260"
-                  rx="334"
-                  ry="158"
-                  transform="rotate(-27 300 260)"
-                />
-              </g>
-              <use href="#star" x="125" y="60" width="40" height="40" />
-              <use href="#star" x="498" y="427" width="38" height="38" />
-              <use href="#star" x="558" y="109" width="23" height="23" />
-              <use href="#star" x="14" y="344" width="23" height="23" />
-            </svg>
-            <div class="portrait woman">
-              <img
-                src="assets/portrait-burgundy-woman.jpg"
-                alt=""
-                fetchpriority="high"
-              />
+            <div id="hint" data-hi="← छोड़ें या पसंद करें →  ·  सिर्फ़ उदाहरण">
+              ← Swipe to pass or like → · Demo only
             </div>
-            <div class="portrait man">
-              <img
-                src="assets/portrait-ivory-man.jpg"
-                alt=""
-                fetchpriority="high"
-              />
-            </div>
-            <a
-              class="seal"
-              href="#kundli"
-              aria-label="Explore a sample 30 out of 36 Kundli match"
-              data-label="कुंडली मिलान का उदाहरण देखें, 36 में से 30 गुण"
-              ><svg><use href="#star" /></svg
-              ><strong>30<small>/36</small></strong
-              ><span data-hi="गुण मिलान">Guna Milan</span></a
-            >
           </div>
         </div>
-        <div class="hills" aria-hidden="true"></div>
       </section>
       <section id="kundli" class="dark">
         <div class="wrap split">
           <div>
             <h2>
               <span data-hi="कुंडली में">Kundli match</span>
-              <em data-hi="36 में से 30 गुण">30 out of 36</em>
+              <em id="result">30 out of 36</em>
             </h2>
             <p
               data-hi="अष्टकूट मिलान में आठ पहलुओं को देखा जाता है। किसी एक को चुनकर उसका अर्थ समझें। यह उदाहरण है। जीवनसाथी का फ़ैसला आपका है।"
@@ -169,6 +195,9 @@
               <span data-hi="गुण मिलान">Guna Milan</span><strong>30 / 36</strong>
             </div>
             <div id="factors"></div>
+            <a class="return" href="#home" data-hi="← प्रोफ़ाइल पर वापस जाएँ"
+              >← Back to profiles</a
+            >
           </div>
         </div>
       </section>
@@ -275,6 +304,10 @@
           ><button class="cta" id="next"></button>
         </div>
       </div>
+    </dialog>
+    <dialog id="preview" aria-labelledby="previewTitle">
+      <button id="dismiss" aria-label="Close" data-label="बंद करें">×</button>
+      <div id="panel"></div>
     </dialog>
   </body>
 </html>
